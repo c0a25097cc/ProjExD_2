@@ -1,6 +1,7 @@
 import os
 import random
 import sys
+import time
 import pygame as pg
 
 
@@ -28,6 +29,40 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     return yoko, tate
 
 
+def gameover(screen: pg.Surface) -> None:
+    """
+    引数：画面のSurface（screenなど）\n
+    戻り値：なし
+    ５秒間ゲームオーバーを表示
+    """
+    # 黒い矩形を描画するための空のSurfaceを作り，黒い矩形を描画する
+    go_img = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(go_img , (0, 0, 0), (0, 0, WIDTH, HEIGHT), 0)
+
+    # 1のSurfaceの透明度を設定する
+    go_img.set_alpha(200)
+
+    # 白文字でGame Overと書かれたフォントSurfaceを作り，1のSurfaceにblitする
+    fonto = pg.font.Font(None, 80)
+    txt = fonto.render("GameOver", True, (255, 255, 255))
+    txt_rect = txt.get_rect()
+    txt_rect.center = (WIDTH/2,HEIGHT/2)
+    go_img.blit(txt,txt_rect)
+
+    # こうかとん画像をロードし，こうかとんSurfaceを作り，1のSurfaceにblitする
+    kkn_img = pg.image.load("fig/8.png")
+    kkn_rct = kkn_img.get_rect()
+    kkn_w_rct = [
+        ((txt_rect.left - kkn_rct.width - 10) , (txt_rect.centery - (kkn_rct.height / 2))),
+        ((txt_rect.right + 10) , (txt_rect.centery - (kkn_rct.height / 2)))
+    ]
+    go_img.blit(kkn_img,kkn_w_rct[0])
+    go_img.blit(kkn_img,kkn_w_rct[1])  
+
+    screen.blit(go_img, [0, 0]) 
+    pg.display.update()
+    time.sleep(5)
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -50,9 +85,10 @@ def main():
                 return
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
-            print("ゲームオーバー")
-            return  # ゲームオーバー
-        
+            # print("ゲームオーバー")
+            # return  # ゲームオーバー
+            gameover(screen)
+
         screen.blit(bg_img, [0, 0]) 
 
         key_lst = pg.key.get_pressed()
