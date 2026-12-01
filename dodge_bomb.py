@@ -178,10 +178,10 @@ def main():
 
         vx , vy = calc_orientation(bb_rct,kk_rct,(vx,vy))  # vxとvyをそれぞれ追尾用に演算する
 
-        avx = vx*bb_accs[min(tmr//500, 9)]  # 5秒ごとに加速
-        avy = vy*bb_accs[min(tmr//500, 9)]  # 5秒ごとに加速
+        avx = vx*bb_accs[min(tmr//500, 9)]  # タイマー500ごとに加速
+        avy = vy*bb_accs[min(tmr//500, 9)]  # タイマー500ごとに加速
 
-        bb_img = bb_imgs[min(tmr//500, 9)]  # 5秒ごとに拡大
+        bb_img = bb_imgs[min(tmr//500, 9)]  # タイマー500ごとに拡大
         bb_rct.width = bb_img.get_rect().width  # 大きさに応じてRectを更新
         bb_rct.height = bb_img.get_rect().height  # 大きさに応じてRectを更新
 
