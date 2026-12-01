@@ -80,6 +80,29 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 
     return bb_imgs, bb_accs
 
+def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    """
+    引数：なし\n
+    戻り値：辞書（キーを移動方向のタプル，バリューを該当の方向を向いたこうかとんの画像Surface）
+    入力方向に応じたこうかとん画像Surfaceを保存した辞書を返す
+    """
+    kk_left = pg.image.load("fig/3.png")
+    kk_right = pg.transform.flip(kk_left,True,False)
+    kk_dict = {
+        ( 0, 0): pg.transform.rotozoom(kk_left, 0, 0.9), # キー押下がない場合
+        (+5, 0): pg.transform.rotozoom(kk_right, 0, 0.9), # 右
+        (+5,-5): pg.transform.rotozoom(kk_right, 45, 0.9), # 右上
+        (+5,+5): pg.transform.rotozoom(kk_right, -45, 0.9), # 右下
+        ( 0,-5): pg.transform.rotozoom(kk_right, 90, 0.9), # 上
+        (-5, 0): pg.transform.rotozoom(kk_left, 0, 0.9), # キー押下がない場合
+        (-5, 0): pg.transform.rotozoom(kk_left, 0, 0.9), # 左
+        (-5,-5): pg.transform.rotozoom(kk_left, -45, 0.9), # 左上
+        (-5,+5): pg.transform.rotozoom(kk_left, 45, 0.9), # 左下
+        ( 0,+5): pg.transform.rotozoom(kk_right, -90, 0.9) # 下
+    }
+
+    return kk_dict
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -98,6 +121,7 @@ def main():
     tmr = 0
 
     bb_imgs, bb_accs = init_bb_imgs()
+    kk_imgs = get_kk_imgs()
 
     while True:
         for event in pg.event.get():
@@ -127,6 +151,7 @@ def main():
                 sum_mv[1] += mv[1]  # 縦移動量
 
         kk_rct.move_ip(sum_mv)
+        kk_img = kk_imgs[tuple(sum_mv)]
         if check_bound(kk_rct) != (True, True):  # 横か縦のどちらかがはみ出ていたら
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])  # 更新前の位置に戻す
         screen.blit(kk_img, kk_rct)
