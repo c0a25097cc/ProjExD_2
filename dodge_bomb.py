@@ -32,7 +32,7 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
 def gameover(screen: pg.Surface) -> None:
     """
     引数：画面のSurface（screenなど）\n
-    戻り値：なし
+    戻り値：なし\n
     ５秒間ゲームオーバーを表示
     """
     # 黒い矩形を描画するための空のSurfaceを作り，黒い矩形を描画する
@@ -63,6 +63,23 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)
 
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """
+    引数：なし\n
+    戻り値：タプル（弾のSurfaceのリスト,弾の加速度の整数リスト）\n
+    それぞれ11段階で弾の大きさや加速度を変えるためのリストを含むタプルを返す
+    """
+    bb_imgs = []
+    bb_accs = [a for a in range(1, 11)]
+
+    for r in range(1, 11):
+        bb_img = pg.Surface((20*r, 20*r))
+        pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r) 
+        bb_img.set_colorkey((0, 0, 0))
+        bb_imgs.append(bb_img)
+
+    return bb_imgs, bb_accs
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -79,6 +96,9 @@ def main():
     vx, vy = +5, +5  # 爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
+
+    bb_imgs, bb_accs = init_bb_imgs()
+
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
@@ -110,7 +130,15 @@ def main():
         if check_bound(kk_rct) != (True, True):  # 横か縦のどちらかがはみ出ていたら
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])  # 更新前の位置に戻す
         screen.blit(kk_img, kk_rct)
-        bb_rct.move_ip(vx, vy)  # 爆弾の移動
+
+        avx = vx*bb_accs[min(tmr//500, 9)]  # 5秒ごとに加速
+        avy = vy*bb_accs[min(tmr//500, 9)]  # 5秒ごとに加速
+
+        bb_img = bb_imgs[min(tmr//500, 9)]  # 5秒ごとに拡大
+        bb_rct.width = bb_img.get_rect().width  # 大きさに応じてRectを更新
+        bb_rct.height = bb_img.get_rect().height  # 大きさに応じてRectを更新
+
+        bb_rct.move_ip(avx, avy)  # 爆弾の移動
         yoko, tate = check_bound(bb_rct)
         if not yoko:  # 横方向にはみ出ていたら
             vx *= -1  # vxの符号を反転させる
