@@ -69,8 +69,8 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     戻り値：タプル（弾のSurfaceのリスト,弾の加速度の整数リスト）\n
     それぞれ11段階で弾の大きさや加速度を変えるためのリストを含むタプルを返す
     """
-    bb_imgs = []
-    bb_accs = [a for a in range(1, 11)]
+    bb_imgs = []  # 弾のSurfaceリスト格納用
+    bb_accs = [a for a in range(1, 11)]  # 加速度リスト
 
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
@@ -86,15 +86,14 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     戻り値：辞書（キーを移動方向のタプル，バリューを該当の方向を向いたこうかとんの画像Surface）
     入力方向に応じたこうかとん画像Surfaceを保存した辞書を返す
     """
-    kk_left = pg.image.load("fig/3.png")
-    kk_right = pg.transform.flip(kk_left,True,False)
+    kk_left = pg.image.load("fig/3.png")  # 左を向いたこうかとん
+    kk_right = pg.transform.flip(kk_left,True,False)  # 右を向いたこうかとん
     kk_dict = {
         ( 0, 0): pg.transform.rotozoom(kk_left, 0, 0.9), # キー押下がない場合
         (+5, 0): pg.transform.rotozoom(kk_right, 0, 0.9), # 右
         (+5,-5): pg.transform.rotozoom(kk_right, 45, 0.9), # 右上
         (+5,+5): pg.transform.rotozoom(kk_right, -45, 0.9), # 右下
         ( 0,-5): pg.transform.rotozoom(kk_right, 90, 0.9), # 上
-        (-5, 0): pg.transform.rotozoom(kk_left, 0, 0.9), # キー押下がない場合
         (-5, 0): pg.transform.rotozoom(kk_left, 0, 0.9), # 左
         (-5,-5): pg.transform.rotozoom(kk_left, -45, 0.9), # 左上
         (-5,+5): pg.transform.rotozoom(kk_left, 45, 0.9), # 左下
