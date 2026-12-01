@@ -52,9 +52,12 @@ def gameover(screen: pg.Surface) -> None:
     # こうかとん画像をロードし，こうかとんSurfaceを作り，1のSurfaceにblitする
     kkn_img = pg.image.load("fig/8.png")
     kkn_rct = kkn_img.get_rect()
+    # こうかとんの位置，左右それぞれのリスト（[0]が左で[1]が右）
+    # 左：X=テキスト左端の位置-こうかとんの幅-10 , Y=テキストの縦中央-こうかとんの高さ半分
+    # 右：X=テキストの右端の位置+10 , Y=テキストの縦中央-こうかとんの高さ半分
     kkn_w_rct = [
-        ((txt_rect.left - kkn_rct.width - 10) , (txt_rect.centery - (kkn_rct.height / 2))),
-        ((txt_rect.right + 10) , (txt_rect.centery - (kkn_rct.height / 2)))
+        ((txt_rect.left - kkn_rct.width - 10) , (txt_rect.centery - (kkn_rct.height / 2))),  
+        ((txt_rect.right + 10) , (txt_rect.centery - (kkn_rct.height / 2)))  
     ]
     go_img.blit(kkn_img,kkn_w_rct[0])
     go_img.blit(kkn_img,kkn_w_rct[1])  
