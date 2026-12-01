@@ -65,6 +65,7 @@ def gameover(screen: pg.Surface) -> None:
     screen.blit(go_img, [0, 0]) 
     pg.display.update()
     time.sleep(5)
+    
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
@@ -83,6 +84,7 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
         bb_imgs.append(bb_img)
 
     return bb_imgs, bb_accs
+
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     """
@@ -106,6 +108,7 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
 
     return kk_dict
 
+
 def calc_orientation(org: pg.Rect, dst: pg.Rect, 
                      current_xy: tuple[float, float]) -> tuple[float, float]:
     """
@@ -126,6 +129,7 @@ def calc_orientation(org: pg.Rect, dst: pg.Rect,
         vy = vec[1] * scale  # 正規化したノルムをかける
 
     return vx, vy
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
