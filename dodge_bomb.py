@@ -75,6 +75,7 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     bb_imgs = []  # 弾のSurfaceリスト格納用
     bb_accs = [a for a in range(1, 11)]  # 加速度リスト
 
+    # 11通りの弾の大きさのSurfaceリストを作成（Surfaceの定義から色，大きさ指定，背景の透過に至るまで）
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
         pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r) 
