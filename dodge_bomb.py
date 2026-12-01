@@ -65,7 +65,7 @@ def gameover(screen: pg.Surface) -> None:
     screen.blit(go_img, [0, 0]) 
     pg.display.update()
     time.sleep(5)
-    
+
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
@@ -157,9 +157,9 @@ def main():
                 return
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
-            # print("ゲームオーバー")
-            # return  # ゲームオーバー
+            print("ゲームオーバー")
             gameover(screen)  # ゲームオーバーを実行
+            return  # ゲームオーバー
 
         screen.blit(bg_img, [0, 0]) 
 
