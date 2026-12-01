@@ -103,6 +103,27 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
 
     return kk_dict
 
+def calc_orientation(org: pg.Rect, dst: pg.Rect, 
+                     current_xy: tuple[float, float]) -> tuple[float, float]:
+    """
+    引数：追尾する物体のRect（例：爆弾）,追尾対象のRect（例：こうかとん），現在の爆弾Rectの位置のタプル\n
+    戻り値：追尾状況に応じた爆弾Rectの位置のタプル
+    orgがdstに向かって追尾する
+    注意：加速処理前の純粋な爆弾Rectの位置のタプルを用いなければならない
+    """
+    vec = [ dst.centerx - org.centerx , dst.centery - org.centery ]  # 差ベクトルの演算
+    norm = (vec[0]**2 + vec[1]**2) ** 0.5  # √は0.5乗（1/2乗）
+
+    if norm < 300:  # ノルムが300未満の場合は，計算前の方向を返す
+        return current_xy
+    else:
+        # ノルムが√50になるように正規化する（ノルムの正規化は√50÷ノルム）
+        scale = (50**0.5) / norm
+        vx = vec[0] * scale  # 正規化したノルムをかける
+        vy = vec[1] * scale  # 正規化したノルムをかける
+
+    return vx, vy
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -131,7 +152,7 @@ def main():
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
             # print("ゲームオーバー")
             # return  # ゲームオーバー
-            gameover(screen)
+            gameover(screen)  # ゲームオーバーを実行
 
         screen.blit(bg_img, [0, 0]) 
 
@@ -155,6 +176,8 @@ def main():
         if check_bound(kk_rct) != (True, True):  # 横か縦のどちらかがはみ出ていたら
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])  # 更新前の位置に戻す
         screen.blit(kk_img, kk_rct)
+
+        vx , vy = calc_orientation(bb_rct,kk_rct,(vx,vy))  # vxとvyをそれぞれ追尾用に演算する
 
         avx = vx*bb_accs[min(tmr//500, 9)]  # 5秒ごとに加速
         avy = vy*bb_accs[min(tmr//500, 9)]  # 5秒ごとに加速
