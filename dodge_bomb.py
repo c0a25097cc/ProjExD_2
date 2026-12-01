@@ -83,7 +83,7 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     """
     引数：なし\n
-    戻り値：辞書（キーを移動方向のタプル，バリューを該当の方向を向いたこうかとんの画像Surface）
+    戻り値：辞書（キーを移動方向のタプル，バリューを該当の方向を向いたこうかとんの画像Surface）\n
     入力方向に応じたこうかとん画像Surfaceを保存した辞書を返す
     """
     kk_left = pg.image.load("fig/3.png")  # 左を向いたこうかとん
@@ -106,8 +106,8 @@ def calc_orientation(org: pg.Rect, dst: pg.Rect,
                      current_xy: tuple[float, float]) -> tuple[float, float]:
     """
     引数：追尾する物体のRect（例：爆弾）,追尾対象のRect（例：こうかとん），現在の爆弾Rectの位置のタプル\n
-    戻り値：追尾状況に応じた爆弾Rectの位置のタプル
-    orgがdstに向かって追尾する
+    戻り値：追尾状況に応じた爆弾Rectの位置のタプル\n
+    orgがdstに向かって追尾する\n
     注意：加速処理前の純粋な爆弾Rectの位置のタプルを用いなければならない
     """
     vec = [ dst.centerx - org.centerx , dst.centery - org.centery ]  # 差ベクトルの演算
